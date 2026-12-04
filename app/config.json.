@@ -1,0 +1,10 @@
+{
+  "name": "WEBKIT MAN",
+  "version": "0.1.0",
+  "platform": "PS4",
+  "target_firmware": "14.00",
+  "application_type": "native-pkg",
+  "startup": "automatic",
+  "browser_required": "under_investigation",
+  "status": "development"
+}
