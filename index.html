@@ -36,7 +36,35 @@ button {
 }
 button:active {
   background: #087bd1;
-}
+<div id="config" style="display:none; margin:25px auto; max-width:420px;">
+  <h2>Configurações</h2>
+
+  <label>Endereço do host:</label>
+  <input id="host" type="url"
+  value="https://gamerhack.github.io/g2all/index.html"
+  style="width:90%;padding:12px;">
+
+  <h3>Modo de acesso</h3>
+  <button onclick="localStorage.setItem('modo','online')">
+    Modo online
+  </button>
+
+  <button onclick="localStorage.setItem('modo','offline')">
+    Modo offline
+  </button>
+
+  <button onclick="localStorage.setItem('host',document.getElementById('host').value);alert('Endereço salvo!')">
+    Salvar configurações
+  </button>
+
+  <button onclick="window.open(localStorage.getItem('host') || document.getElementById('host').value,'_blank')">
+    Testar host
+  </button>
+
+  <button onclick="document.getElementById('config').style.display='none'">
+    Voltar
+  </button>
+</div>
 footer {
   color: #8194ad;
   margin-top: 35px;
@@ -49,7 +77,7 @@ footer {
 <div class="menu">
 <button onclick="window.location.href='https://gamerhack.github.io/g2all/index.html'">Iniciar ativação</button>
 <button onclick="window.location.href='https://gamerhack.github.io/g2all/index.html'">Abrir GamerHack</button>
-<button onclick="alert('Configurações em desenvolvimento.')">Configurações</button>
+<button onclick="document.getElementById('config').style.display='block'">Configurações</button>
 <button onclick="alert('WEBKIT MAN 14.00 - Versão 0.1')">Sobre</button>
 </div>
 <footer>Projeto experimental • Versão 0.1</footer>
