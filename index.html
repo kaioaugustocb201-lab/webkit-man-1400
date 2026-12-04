@@ -2,169 +2,221 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WEBKIT MAN 14.00</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WEBKIT MAN 14.00</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<style>
+* {
+  box-sizing: border-box;
+}
 
-    body {
-      background: #080e1c;
-      color: white;
-      font-family: Arial, sans-serif;
-      text-align: center;
-      padding: 25px 15px;
-      margin: 0;
-    }
+body {
+  margin: 0;
+  padding: 20px;
+  background: #080e1c;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
 
-    .logo {
-      color: #29a9ff;
-      font-size: 30px;
-      font-weight: bold;
-      margin: 35px 0;
-    }
+.logo {
+  color: #29a9ff;
+  font-size: 30px;
+  font-weight: bold;
+  margin: 35px 0 10px;
+}
 
-    .menu, #config {
-      max-width: 420px;
-      margin: auto;
-    }
+.subtitulo {
+  color: #9bb4d1;
+  margin-bottom: 30px;
+}
 
-    button {
-      display: block;
-      width: 100%;
-      padding: 18px;
-      margin: 12px 0;
-      background: #102c50;
-      color: white;
-      border: 1px solid #168cff;
-      border-radius: 10px;
-      font-size: 17px;
-      cursor: pointer;
-    }
+.menu, #config, #ativacao {
+  max-width: 650px;
+  margin: auto;
+}
 
-    button:active {
-      background: #087bd1;
-    }
+button {
+  display: block;
+  width: 100%;
+  padding: 17px;
+  margin: 12px 0;
+  background: #102c50;
+  color: white;
+  border: 1px solid #168cff;
+  border-radius: 10px;
+  font-size: 17px;
+  cursor: pointer;
+}
 
-    input {
-      width: 100%;
-      padding: 12px;
-      margin: 10px 0;
-      border-radius: 8px;
-      border: 1px solid #168cff;
-    }
+button:active {
+  background: #087bd1;
+}
 
-    #config {
-      display: none;
-      margin-top: 25px;
-    }
+input {
+  width: 100%;
+  padding: 13px;
+  margin: 12px 0;
+  border-radius: 8px;
+  border: 1px solid #168cff;
+}
 
-    footer {
-      color: #8194ad;
-      margin-top: 35px;
-      font-size: 13px;
-    }
-  </style>
+#config, #ativacao {
+  display: none;
+  margin-top: 25px;
+}
+
+iframe {
+  width: 100%;
+  height: 650px;
+  background: white;
+  border: 2px solid #168cff;
+  border-radius: 10px;
+}
+
+.aviso {
+  color: #ffc66b;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+footer {
+  color: #8194ad;
+  margin-top: 35px;
+  font-size: 13px;
+}
+</style>
 </head>
 
 <body>
 
-  <div class="logo">🌐 WEBKIT MAN</div>
+<div class="logo">WEBKIT MAN</div>
+<h2>Firmware 14.00</h2>
+<p class="subtitulo">Central de gerenciamento</p>
 
-  <h2>Firmware 14.00</h2>
-  <p>Central de ativação</p>
+<div class="menu" id="menu">
+  <button onclick="iniciarAtivacao()">
+    INICIAR ATIVAÇÃO
+  </button>
 
-  <div class="menu">
-    <button onclick="abrirHost()">Iniciar ativação</button>
-    <button onclick="abrirHost()">Abrir GamerHack</button>
-    <button onclick="mostrarConfig()">Configurações</button>
-    <button onclick="mostrarSobre()">Sobre</button>
-  </div>
+  <button onclick="mostrarConfig()">
+    CONFIGURAÇÕES
+  </button>
 
-  <div id="config">
-    <h2>Configurações</h2>
+  <button onclick="sobre()">
+    SOBRE O PROJETO
+  </button>
+</div>
 
-    <label for="host">Endereço do host:</label>
+<div id="ativacao">
+  <h2>Central de ativação</h2>
 
-    <input
-      id="host"
-      type="url"
-      value="https://gamerhack.github.io/g2all/index.html"
-    >
+  <p class="aviso">
+    Carregando o conteúdo do host externo.
+    A incorporação pode ser bloqueada pelo próprio site.
+  </p>
 
-    <h3>Modo de acesso</h3>
+  <iframe
+    id="janelaHost"
+    title="Central de ativação"
+    referrerpolicy="no-referrer">
+  </iframe>
 
-    <button onclick="selecionarModo('online')">Modo online</button>
-    <button onclick="selecionarModo('offline')">Modo offline</button>
-    <button onclick="salvarHost()">Salvar configurações</button>
-    <button onclick="testarHost()">Testar host</button>
-    <button onclick="fecharConfig()">Voltar</button>
-  </div>
+  <button onclick="abrirExterno()">
+    ABRIR HOST EXTERNAMENTE
+  </button>
 
-  <footer>
-    WEBKIT MAN 14.00<br>
-    Projeto experimental • Versão 0.3
-  </footer>
+  <button onclick="voltarMenu()">
+    VOLTAR AO MENU
+  </button>
+</div>
 
-  <script>
-    const hostPadrao =
-      "https://gamerhack.github.io/g2all/index.html";
+<div id="config">
+  <h2>Configurações</h2>
 
-    function abrirHost() {
-      const host = localStorage.getItem("host") || hostPadrao;
-      window.location.href = host;
-    }
+  <label for="host">Endereço do host:</label>
 
-    function mostrarConfig() {
-      document.getElementById("config").style.display = "block";
-      document.getElementById("host").value =
-        localStorage.getItem("host") || hostPadrao;
-    }
+  <input
+    id="host"
+    type="url"
+    value="https://gamerhack.github.io/g2all/index.html">
 
-    function fecharConfig() {
-      document.getElementById("config").style.display = "none";
-    }
+  <button onclick="salvarHost()">
+    SALVAR ENDEREÇO
+  </button>
 
-    function salvarHost() {
-      const host = document.getElementById("host").value.trim();
+  <button onclick="voltarMenu()">
+    VOLTAR
+  </button>
+</div>
 
-      if (!host.startsWith("https://")) {
-        alert("Digite um endereço HTTPS válido.");
-        return;
-      }
+<footer>
+  WEBKIT MAN 14.00<br>
+  Projeto experimental • Versão 0.4
+</footer>
 
-      localStorage.setItem("host", host);
-      alert("Endereço salvo com sucesso!");
-    }
+<script>
+const hostPadrao =
+  "https://gamerhack.github.io/g2all/index.html";
 
-    function testarHost() {
-      const host = document.getElementById("host").value.trim();
+function obterHost() {
+  return localStorage.getItem("host") || hostPadrao;
+}
 
-      if (!host.startsWith("https://")) {
-        alert("Digite um endereço HTTPS válido.");
-        return;
-      }
+function iniciarAtivacao() {
+  document.getElementById("menu").style.display = "none";
+  document.getElementById("config").style.display = "none";
+  document.getElementById("ativacao").style.display = "block";
 
-      window.location.href = host;
-    }
+  document.getElementById("janelaHost").src = obterHost();
+}
 
-    function selecionarModo(modo) {
-      localStorage.setItem("modo", modo);
+function mostrarConfig() {
+  document.getElementById("menu").style.display = "none";
+  document.getElementById("ativacao").style.display = "none";
+  document.getElementById("config").style.display = "block";
 
-      if (modo === "online") {
-        alert("Modo online selecionado.");
-      } else {
-        alert("Modo offline selecionado. A ativação offline ainda não está implementada.");
-      }
-    }
+  document.getElementById("host").value = obterHost();
+}
 
-    function mostrarSobre() {
-      alert("WEBKIT MAN 14.00\nVersão 0.3\nProjeto experimental.");
-    }
-  </script>
+function salvarHost() {
+  const endereco =
+    document.getElementById("host").value.trim();
+
+  if (!endereco.startsWith("https://")) {
+    alert("Digite um endereço HTTPS válido.");
+    return;
+  }
+
+  try {
+    new URL(endereco);
+  } catch {
+    alert("Endereço inválido.");
+    return;
+  }
+
+  localStorage.setItem("host", endereco);
+  alert("Endereço salvo!");
+}
+
+function abrirExterno() {
+  window.location.href = obterHost();
+}
+
+function voltarMenu() {
+  document.getElementById("ativacao").style.display = "none";
+  document.getElementById("config").style.display = "none";
+  document.getElementById("menu").style.display = "block";
+  document.getElementById("janelaHost").src = "about:blank";
+}
+
+function sobre() {
+  alert(
+    "WEBKIT MAN 14.00\nVersão 0.4\nProjeto experimental."
+  );
+}
+</script>
 
 </body>
 </html>
